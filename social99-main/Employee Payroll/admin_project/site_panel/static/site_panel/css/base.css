@@ -1,0 +1,67 @@
+/* SweetAlert2 Dark Theme - WCAG Compliant */
+.swal2-popup {
+    background: #343a40 !important;  /* Matches your header */
+    color: #f8f9fa !important;      /* Light text for contrast */
+    border-radius: 12px !important;  /* Matches your collage items */
+    font-family: sans-serif !important; /* Matches body font */
+}
+
+.swal2-title {
+    color: #0dcaf0 !important;       /* Cyan accent - matches modern dark themes */
+    font-size: 1.5rem !important;
+    font-weight: 600 !important;
+}
+
+.swal2-confirm {
+    background-color: #198754 !important;  /* Green - matches success color */
+    border-radius: 6px !important;
+    padding: 8px 24px !important;
+    transition: all 0.3s ease !important;
+}
+
+.swal2-confirm:hover {
+    background-color: #157347 !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 2px 8px rgba(25, 135, 84, 0.3) !important;
+}
+
+.swal2-error {
+    border-color: #dc3545 !important;
+    color: #dc3545 !important;
+}
+
+.swal2-success {
+    border-color: #198754 !important;
+    color: #198754 !important;
+}
+
+/* Custom icon animations */
+.swal2-icon.swal2-success .swal2-success-ring {
+    border-color: rgba(25, 135, 84, 0.3) !important;
+}
+
+.swal2-icon.swal2-error [class^='swal2-x-mark-line'] {
+    background-color: #dc3545 !important;
+}
+
+/* Progress steps (if using) */
+.swal2-progress-steps .swal2-progress-step {
+    background: #0dcaf0 !important;
+}
+
+.swal2-progress-steps .swal2-progress-step.swal2-active-progress-step {
+    background: #198754 !important;
+}
+
+/* Footer styling */
+.swal2-footer {
+    border-top: 1px solid #495057 !important;
+    color: #adb5bd !important;
+}
+
+/* Input fields */
+.swal2-input, .swal2-file, .swal2-textarea {
+    background: #495057 !important;
+    border-color: #6c757d !important;
+    color: #f8f9fa !important;
+}

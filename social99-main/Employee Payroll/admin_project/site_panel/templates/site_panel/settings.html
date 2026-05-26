@@ -1,0 +1,420 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="stylesheet" href="/static/site_panel/css/settings.css">
+    
+    <meta name="csrf-token" content="{{ csrf_token }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="icon" href="{% static 'site_panel/images/restaurant_icon.png' %}" type="image/png">
+    <title>
+        Settings
+    </title>
+</head>
+<body>
+    
+<!-- Main Navigation Bar -->
+<header>
+    <nav>
+        <a id="Settings-tab" class="restaurant-name">
+            <img src="{% static 'site_panel/images/restaurant_icon.png' %}" alt="Restaurant Icon" class="restaurant-icon">
+            {% if request.session.site_location != "all" %}
+                {{ request.session.restaurant_name }}
+            {% endif %}
+        </a>
+        <a href="/site_panel/home/" id="home-page">Home</a>
+        <a href="#" id="activity-tab">Activity Logs</a>
+        <a href="#" id='reports-tab'>Performance Reports</a>
+        <a href="#">Ops & Marketing Toolkit</a>
+        <span class="spacer"></span>
+        <a href="/site_panel/site_logout/" id="Sign-Out">Logout</a>
+    </nav>
+    <div id="activity-sub-tabs" class="sub-tabs">
+        <a href="/site_panel/employee_management_dashboard/" id="employee-management">Employee Management</a>
+        <a href="/site_panel/employee_payroll/" id="employee-payroll">Employee Payroll</a>
+        <a href="/site_panel/daily_activity_tracking_dashboard/" id="daily-activity-tracking">Daily Activity Tracking</a>
+    </div>
+    <div id="reports-sub-tabs" class="sub-tabs">
+        <a href="#" id="Daily-Reports">Daily</a>
+        <a href="#" id="Weekly-Reports">Weekly</a>
+        <a href="#" id="Biweekly-Reports">Biweekly</a>
+        <a href="#" id="Monthly-Reports">Monthly</a>
+        <a href="#" id="Specific-Range-Reports">Specific Range</a>
+    </div>
+    <div id="dailyReport-sub-tabs" class="sub-tabs">
+        <a href="/site_panel/way_to_daily_activity_and_sales_report/" id="Daily-Activity&Sales-Report">Daily Activity & Sales Report</a>
+    </div>
+    <div id="weeklyReport-sub-tabs" class="sub-tabs">
+        <a href="/site_panel/way_to_weekly_activity_and_sales_report/" id="Weekly-Activity&Sales-Report">Weekly Activity & Sales Report</a>
+        <a href="/site_panel/way_to_weekly_flash_report/" id="Weekly-Flash-Report">Weekly Flash Report</a>
+        <a href="/site_panel/way_to_weekly_wage_cost_report/" id="Weekly-Wage-Cost-Report">Weekly Wage Cost Report</a>
+        <a href="/site_panel/way_to_weekly_promo_report/" id="Weekly-Promo">Weekly Promo</a>
+    </div>
+    <div id="BiweeklyReport-sub-tabs" class="sub-tabs">
+        <a href="/site_panel/way_to_biweekly_payroll_report/" id="Biweekly-Payroll-Report">Biweekly Payroll Report</a>
+    </div>
+    <div id="Monthly-rollover-sub-tabs" class="sub-tabs">
+        <a href="/site_panel/way_to_monthly_rollover_report/" id="Monthly-Rollover-Report">Monthly Rollover Report</a>
+    </div>
+    <div id="Summary-sub-tabs" class="sub-tabs">
+        <a href="/site_panel/way_to_summary_report/" id="Summary-Report">Summary Report</a>
+    </div>
+<script src="/static/site_panel/js/errorHandler.js"></script>
+</header>
+<main>
+    <div class="settings-container">
+        <h1>Settings</h1>
+        
+        <!-- Image Upload Section -->
+        <div class="upload-section">
+            <h2>Upload Images</h2>
+            
+            <!-- Restaurant Logo Upload -->
+            <div class="upload-card" style="display: none;">
+                <h3>Restaurant Logo</h3>
+                <form id="logo-upload-form" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="preview-container">
+                        <img id="logo-preview" src="{% static 'site_panel/images/restaurant_icon.png' %}" alt="Current Logo">
+                    </div>
+                    <div class="upload-controls">
+                        <input type="file" id="logo-upload" name="logo" accept="image/*" style="display: none;">
+                        <button type="button" class="upload-btn" onclick="document.getElementById('logo-upload').click()">
+                            <i class="fas fa-upload"></i> Choose File
+                        </button>
+                        <span id="logo-file-name">No file chosen</span>
+                        <button type="submit" class="save-btn">Save Logo</button>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Banner Images Upload -->
+            <div class="upload-card">
+                <h3>Banner Images</h3>
+                <form id="banner-upload-form" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="image-grid" id="banner-grid">
+                        <!-- Existing banner images will appear here -->
+                        {% for i in "12345678" %}
+                        <div class="grid-item">
+                            <img src="{% static 'site_panel/images/banner_'|add:i|add:'.jpg' %}" alt="Banner {{ i }}">
+                            <button class="delete-btn" data-filename="banner_{{ i }}.jpg">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    
+                    <!-- Add this new section for selected files review -->
+                    <div class="selected-files-review" id="selected-files-review" style="display: none;">
+                        <h4>Selected for Upload:</h4>
+                        <div class="selected-files-grid" id="selected-files-grid"></div>
+                        <button type="button" class="clear-selection-btn" id="clear-selection-btn">
+                            <i class="fas fa-times"></i> Clear Selection
+                        </button>
+                    </div>
+                    
+                    <div class="upload-controls">
+                        <input type="file" id="banner-upload" name="banners" accept="image/*" multiple style="display: none;">
+                        <button type="button" class="upload-btn" onclick="document.getElementById('banner-upload').click()">
+                            <i class="fas fa-upload"></i> Choose Files
+                        </button>
+                        <button type="submit" class="save-btn">Upload Selected</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Additional Settings Sections -->
+        <div class="settings-section">
+            <!-- Other settings can go here -->
+        </div>
+    </div>
+</main>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
+<script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
+
+<footer>
+    <p>&copy; 2025 Social99. All rights reserved.</p>
+</footer>
+<script src="/static/site_panel/js/site_home.js"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        localStorage.setItem('site_username', '{{ request.session.user_name|escapejs }}');
+        if (!localStorage.getItem("activeTab")) {
+            localStorage.setItem("activeTab", "true");
+        }
+    
+        // Prevent logout on refresh
+        window.addEventListener("beforeunload", function (event) {
+            if (!sessionStorage.getItem("isNavigating")) {
+                event.preventDefault();
+                localStorage.setItem("activeTab", "true");
+            }
+        });
+    
+        // Track user navigation
+        document.addEventListener("click", function (event) {
+            if (event.target.tagName === "A" || event.target.tagName === "BUTTON") {
+                sessionStorage.setItem("isNavigating", "true");
+            }
+        });
+    
+        // Ensure Sign-Out clears storage
+        let signOutButton = document.getElementById("Sign-Out");
+        if (signOutButton) {
+            signOutButton.addEventListener("click", function () {
+                localStorage.removeItem("activeTab");
+                sessionStorage.clear();
+            });
+        }
+    });
+    
+</script>
+<script>
+    // Initialize Notyf for notifications
+const notyf = new Notyf({
+    position: { x: 'right', y: 'top' },
+    duration: 3000
+});
+
+// Helper function to format file size
+function formatFileSize(bytes) {
+    if (bytes === 0) return '0 Bytes';
+    const k = 1024;
+    const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+    const i = Math.floor(Math.log(bytes) / Math.log(k));
+    return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
+}
+
+// Function to remove a file from selection
+function removeFileFromSelection(index) {
+    const input = document.getElementById('banner-upload');
+    const files = Array.from(input.files);
+    
+    files.splice(index, 1);
+    
+    // Create a new DataTransfer object to hold the remaining files
+    const dataTransfer = new DataTransfer();
+    files.forEach(file => dataTransfer.items.add(file));
+    
+    // Assign the modified files back to the input
+    input.files = dataTransfer.files;
+    
+    // Trigger the change event to update the review
+    const event = new Event('change');
+    input.dispatchEvent(event);
+}
+
+// Function to refresh the banner grid after upload/delete
+async function refreshBannerGrid() {
+    try {
+        const response = await fetch('/get-banners/');
+        const banners = await response.json();
+        
+        const grid = document.getElementById('banner-grid');
+        grid.innerHTML = '';
+        
+        banners.forEach((banner, index) => {
+            const item = document.createElement('div');
+            item.className = 'grid-item';
+            item.innerHTML = `
+                <img src="${banner.url}" alt="Banner ${index + 1}">
+                <button class="delete-btn" data-filename="${banner.filename}">
+                    <i class="fas fa-trash"></i>
+                </button>
+            `;
+            grid.appendChild(item);
+            
+            // Add event listener to new delete button
+            item.querySelector('.delete-btn').addEventListener('click', async function() {
+                await deleteBanner(this.dataset.filename);
+                refreshBannerGrid();
+            });
+        });
+    } catch (error) {
+        console.error('Error refreshing banner grid:', error);
+        notyf.error('Failed to load banners');
+    }
+}
+
+// Function to delete a banner
+async function deleteBanner(filename) {
+    try {
+        const response = await fetch('/delete-banner/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+            },
+            body: JSON.stringify({ filename })
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+            notyf.success('Image deleted successfully');
+            return true;
+        } else {
+            notyf.error(result.message || 'Failed to delete image');
+            return false;
+        }
+    } catch (error) {
+        notyf.error('An error occurred while deleting');
+        console.error('Error:', error);
+        return false;
+    }
+}
+
+// Banner Upload Handling with Preview Resizing
+document.getElementById('banner-upload').addEventListener('change', function(e) {
+    const files = e.target.files;
+    const reviewContainer = document.getElementById('selected-files-review');
+    const selectedFilesGrid = document.getElementById('selected-files-grid');
+    
+    if (files.length > 0) {
+        // Show the review section
+        reviewContainer.style.display = 'block';
+        selectedFilesGrid.innerHTML = '';
+        
+        // Process each selected file
+        Array.from(files).forEach((file, index) => {
+            if (!file.type.match('image.*')) {
+                notyf.error(`Skipped ${file.name} - not an image file`);
+                return;
+            }
+            
+            const fileItem = document.createElement('div');
+            fileItem.className = 'selected-file-item';
+            
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                // Create an image element to resize
+                const img = new Image();
+                img.onload = function() {
+                    // Create canvas for resizing
+                    const canvas = document.createElement('canvas');
+                    const ctx = canvas.getContext('2d');
+                    
+                    // Set canvas dimensions (max width 300px, maintain aspect ratio)
+                    const maxWidth = 300;
+                    const ratio = maxWidth / img.width;
+                    canvas.width = maxWidth;
+                    canvas.height = img.height * ratio;
+                    
+                    // Draw resized image
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    
+                    // Create resized data URL
+                    const resizedDataUrl = canvas.toDataURL('image/jpeg', 0.7);
+                    
+                    fileItem.innerHTML = `
+                        <img src="${resizedDataUrl}" alt="Preview">
+                        <div class="selected-file-info">
+                            ${file.name}<br>
+                            <span class="file-size">${formatFileSize(file.size)}</span>
+                        </div>
+                        <button class="remove-selected-btn" data-index="${index}">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    `;
+                    
+                    selectedFilesGrid.appendChild(fileItem);
+                    
+                    // Add event listener to remove button
+                    fileItem.querySelector('.remove-selected-btn').addEventListener('click', function() {
+                        removeFileFromSelection(parseInt(this.dataset.index));
+                    });
+                };
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+    } else {
+        reviewContainer.style.display = 'none';
+    }
+});
+
+// Clear selection button
+document.getElementById('clear-selection-btn').addEventListener('click', function() {
+    document.getElementById('banner-upload').value = '';
+    document.getElementById('selected-files-review').style.display = 'none';
+});
+
+// Banner Form Submission
+document.getElementById('banner-upload-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const files = document.getElementById('banner-upload').files;
+    if (files.length === 0) {
+        notyf.error('Please select at least one file');
+        return;
+    }
+    
+    const formData = new FormData();
+    for (let i = 0; i < files.length; i++) {
+        formData.append('banners', files[i]);
+    }
+    formData.append('csrfmiddlewaretoken', document.querySelector('[name=csrfmiddlewaretoken]').value);
+    
+    try {
+        const response = await fetch('/site_panel/upload-banners/', {
+            method: 'POST',
+            body: formData
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+            notyf.success(result.message);
+            // Clear the file input and selection review
+            document.getElementById('banner-upload').value = '';
+            document.getElementById('selected-files-review').style.display = 'none';
+            document.getElementById('selected-files-grid').innerHTML = '';
+            
+            // Refresh the banner grid
+            refreshBannerGrid();
+        } else {
+            notyf.error(result.message || 'Failed to upload images');
+        }
+    } catch (error) {
+        notyf.error('An error occurred while uploading');
+        console.error('Error:', error);
+    }
+});
+
+// Logo Upload Handling
+document.getElementById('logo-upload').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (file) {
+        document.getElementById('logo-file-name').textContent = file.name;
+        
+        // Preview image
+        const reader = new FileReader();
+        reader.onload = function(event) {
+            document.getElementById('logo-preview').src = event.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+});
+
+// Initialize the banner grid when page loads
+document.addEventListener('DOMContentLoaded', function() {
+    refreshBannerGrid();
+    
+    // Add event listeners to existing delete buttons
+    document.querySelectorAll('.delete-btn').forEach(btn => {
+        btn.addEventListener('click', async function() {
+            await deleteBanner(this.dataset.filename);
+            refreshBannerGrid();
+        });
+    });
+});
+</script>
+</body>
+</html>
